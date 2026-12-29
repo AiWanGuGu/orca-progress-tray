@@ -1,0 +1,44 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest-tmp/
+*.egg-info/
+.eggs/
+.mypy_cache/
+.ruff_cache/
+
+# Build / release output
+build/*
+!build/orca_progress_tray.spec
+dist/
+release/
+*.zip
+*.spec.bak
+
+# Runtime state / secrets / logs
+_logs/
+logs/
+*.log
+*.pid
+.env
+.env.*
+settings.json
+probe_state.json
+duration_profile.json
+summary_cache.json
+
+# Local shortcuts / temp images / caches
+*.lnk
+*.tmp
+*.temp
+*.bak
+*.swp
+tmp/
+temp/
+*.cache
+assets/preview/preview_live.jpg
+.DS_Store
+Thumbs.db

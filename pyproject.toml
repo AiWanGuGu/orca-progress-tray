@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "orca-progress-tray"
+version = "1.5.0"
+description = "0-Token local read-only Windows tray and minimal floating progress window for Orca, with dynamic step-pace ETA, honest time intervals, workflow stages, per-stage ETA, step checklists, live heartbeat and optional summary fallback."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6>=6.8,<7",
+]
+
+[project.optional-dependencies]
+preview = [
+    "Pillow>=11,<14",
+]
+test = [
+    "pytest>=8,<10",
+    "Pillow>=11,<14",
+]
+build = [
+    "pyinstaller>=6.10",
+]
+
+[project.scripts]
+orca-progress-tray = "orca_progress_tray.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orca_progress_tray"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
