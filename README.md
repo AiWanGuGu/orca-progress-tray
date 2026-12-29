@@ -4,6 +4,22 @@
 
 面向 Orca 多 Agent 工作流的 **0-Token 本地只读** Windows 托盘 + 极简悬浮进度窗：读取本机 Orca 数据库、`progress/*.json` 与可选任务黑板，以深色磨砂卡片实时展示正在执行 / 收尾 / 等待中的 Bot 与 Worker 任务，并给出**动态步速 ETA、确定性工具线性耗时 / AI 推理诚实区间、全流程阶段拆解、步骤清单与实时活体心跳**，不调用任何模型、不修改 Orca 数据。
 
+## 效果预览
+
+> 以下两张均为真实 Qt 离屏抓拍拼图（`FloatingPanel.grab()`，1168×532，合成演示数据且已脱敏，不含任何个人路径或私人项目信息）。
+
+### 图 1：v1.5 全新多场景实景拼图
+
+![Orca 实时进度托盘 v1.5 多场景悬浮窗预览](assets/preview/preview_v1_5_stages.jpg)
+
+展示确定性工具线性步速 ETA（`3/8 · 余 ~1m45s`）、AI 推理诚实区间（`约 2~4m`）、体量档位 `S/M/L` 与子项进度徽章，以及 500ms 实时活体心跳。
+
+### 图 2：全流程五态阶段链预览
+
+![Orca 实时进度托盘全流程五态阶段链预览](assets/preview/preview_v1_4_stages.jpg)
+
+展示 `策划 › 执行 › 自检 › 终审` 四节点高亮流程链与 `第 N 轮返工中` 琥珀徽章，一眼识别任务当前环节。
+
 ## 核心特性
 
 - **0-Token 本地只读采集**：仅以 `mode=ro` + `PRAGMA query_only=ON` 打开 Orca SQLite；不写库、不联网调用模型；无文件变化时跳过重算，异常时诚实告警。
@@ -140,8 +156,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-release.ps1
 
 ## 悬浮窗实拍预览
 
-- `assets/preview/preview_v1_5_stages.jpg`：v1.5 六场景真实 `FloatingPanel` 离屏 `grab()` 拼图（确定性工具线性步速、AI 推理诚实区间、步骤清单重校准、自检线性测试、移交终审、第 2 轮返工 + 长静默琥珀心跳），整图宽 1168px（单格 368px）。
-- `assets/preview/preview_v1_4_stages.jpg`：v1.4 五阶段历史对照拼图。
+- 上方 [`## 效果预览`](#效果预览) 已内嵌两张实景拼图：`assets/preview/preview_v1_5_stages.jpg` 为 v1.5 六场景真实 `FloatingPanel` 离屏 `grab()` 拼图（确定性工具线性步速、AI 推理诚实区间、步骤清单重校准、自检线性测试、移交终审、第 2 轮返工 + 长静默琥珀心跳），整图 1168×532（单格 368px）；`assets/preview/preview_v1_4_stages.jpg` 为 v1.4 五阶段历史对照拼图，同为 1168×532。
 - 重新生成（全程 `QT_QPA_PLATFORM=offscreen`，不弹出任何桌面窗口）：
 
 ```powershell
